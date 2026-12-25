@@ -22,14 +22,14 @@
       padding: 40px 20px 72px;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.7;
     }
     .layout {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-columns: 245px minmax(0, 1fr);
       gap: 28px;
       align-items: start;
     }
@@ -39,11 +39,13 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px 14px;
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
     }
     nav h2 {
-      margin: 0 0 12px;
-      font-size: 0.85rem;
+      margin: 0 8px 10px;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -52,17 +54,18 @@
       list-style: none;
       margin: 0;
       padding: 0;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
-    nav li { margin: 4px 0; }
+    nav li { margin: 2px 0; }
     nav a {
       display: block;
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 6px;
       color: var(--text);
       text-decoration: none;
     }
-    nav a:hover {
+    nav a:hover,
+    nav a.active {
       background: var(--accent-soft);
       color: var(--accent);
     }
@@ -79,7 +82,7 @@
     }
     .eyebrow {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -100,8 +103,9 @@
       margin: 0;
     }
     section {
-      padding: 22px 0;
+      padding: 24px 0;
       border-bottom: 1px solid var(--border);
+      scroll-margin-top: 24px;
     }
     section:last-of-type { border-bottom: none; }
     h2 {
@@ -120,6 +124,12 @@
       padding-left: 22px;
     }
     li { margin-bottom: 6px; }
+    code {
+      background: var(--card-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
     .callout {
       background: var(--card-alt);
       border-left: 3px solid var(--accent);
@@ -139,47 +149,5 @@
     }
     @media (max-width: 820px) {
       .layout { grid-template-columns: 1fr; }
-      nav { position: static; }
-      main { padding: 26px 20px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="layout">
-    <nav aria-label="Table of Contents">
-      <h2>Contents</h2>
-      <ol>
-        <li><a href="#s1">1. Scope & Acceptance</a></li>
-        <li><a href="#s2">2. Definitions</a></li>
-        <li><a href="#s3">3. Eligibility & Accounts</a></li>
-        <li><a href="#s4">4. Server Admin Authority</a></li>
-        <li><a href="#s5">5. Permitted Use</a></li>
-        <li><a href="#s6">6. Prohibited Conduct</a></li>
-        <li><a href="#s7">7. AI, Scoring & Context</a></li>
-        <li><a href="#s8">8. Legacy Mode & Features</a></li>
-        <li><a href="#s9">9. Rate Limits & Abuse</a></li>
-        <li><a href="#s10">10. Intellectual Property</a></li>
-        <li><a href="#s11">11. User Content License</a></li>
-        <li><a href="#s12">12. Third-Party Services</a></li>
-        <li><a href="#s13">13. Availability & Changes</a></li>
-        <li><a href="#s14">14. Suspension & Removal</a></li>
-        <li><a href="#s15">15. Disclaimers</a></li>
-        <li><a href="#s16">16. Limitation of Liability</a></li>
-        <li><a href="#s17">17. Indemnification</a></li>
-        <li><a href="#s18">18. Force Majeure</a></li>
-        <li><a href="#s19">19. Governing Law & Disputes</a></li>
-        <li><a href="#s20">20. Severability & Waiver</a></li>
-        <li><a href="#s21">21. Amendments</a></li>
-        <li><a href="#s22">22. Contact & Takedowns</a></li>
-      </ol>
-    </nav>
-
-    <main>
-      <header>
-        <div class="eyebrow">Legal Documentation</div>
-        <h1>Chanalyze Terms of Service</h1>
-        <p class="meta">Effective Date: December 25, 2026 • Last Updated: December 25, 2026 • Version 1.0</p>
-      </header>
-
-      <div class="callout">
-        <strong>TL;DR:</strong> Chanalyze is a Discord bot provided “as is.” Don’t spam it, exploit it, feed it illegal material, or blame it for bad AI calls, extreme rank guards, or server drama
+      nav { position: static; max-height: none; }
+      main { padding: 26px 20px
